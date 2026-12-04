@@ -1,0 +1,339 @@
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.terminalContainer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: #000;
+  border: 2px solid #22c55e;
+  overflow: hidden;
+}
+
+/* Wraps header + body so the `clear` disintegration can pulse/dissolve all the
+   real content as one unit while the particle overlay sits above it. */
+.clearContent {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* CRT scanlines */
+.terminalContainer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    transparent 1px,
+    rgba(0, 0, 0, 0.12) 1px,
+    rgba(0, 0, 0, 0.12) 2px
+  );
+}
+
+/* CRT noise */
+.terminalContainer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 120px 120px;
+}
+
+.terminalHeader {
+  position: relative;
+  z-index: 20;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 0.5rem;
+  background: #000;
+  border-bottom: 2px solid #22c55e;
+}
+
+.windowDots {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+}
+
+.dotRed {
+  background: #ef4444;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.dotRed::after {
+  content: "×";
+  font-size: 0.7rem;
+  line-height: 1;
+  color: #450a0a;
+  opacity: 0;
+}
+.dotRed:hover::after,
+.dotRed:focus-visible::after { opacity: 1; }
+
+/* Hint bubble under the red dot: peeks out once after load so visitors learn
+   there's a page behind the terminal, then reappears on hover/focus. */
+.closeWrap {
+  position: relative;
+  display: flex;
+}
+
+.closeHint {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  left: -0.4rem;
+  z-index: 20;
+  width: max-content;
+  max-width: 14rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #22c55e;
+  border-radius: 0.375rem;
+  background: #000;
+  color: #4ade80;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.35);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.2s, transform 0.2s;
+  animation: hintPeek 5s ease 2.5s;
+}
+
+.closeHint::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0.7rem;
+  width: 8px;
+  height: 8px;
+  background: #000;
+  border-left: 1px solid #22c55e;
+  border-top: 1px solid #22c55e;
+  transform: rotate(45deg);
+}
+
+.closeWrap:hover .closeHint,
+.dotRed:focus-visible + .closeHint {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+@keyframes hintPeek {
+  0%, 100% { opacity: 0; transform: translateY(-4px); }
+  10%, 85% { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .closeHint { animation: none; }
+}
+.dotYellow { background: #f59e0b; }
+.dotGreen { background: #22c55e; }
+
+.terminalNav {
+  flex-grow: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.navButton {
+  padding: 0.35rem 0.65rem;
+  font-size: 0.8rem;
+  font-family: inherit;
+  font-weight: 500;
+  color: #10b981;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  border-radius: 0.4rem;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.navButton:hover {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: #22c55e;
+  color: #34d399;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
+}
+
+.terminalBody {
+  position: relative;
+  z-index: 10;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 1rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  font-size: 0.875rem;
+}
+
+.terminalBody::-webkit-scrollbar {
+  width: 8px;
+}
+
+.terminalBody::-webkit-scrollbar-track {
+  background: #0d0d0d;
+}
+
+.terminalBody::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #1a4d2e 0%, #145a2e 50%, #0f3d20 100%);
+  border-radius: 4px;
+}
+
+.terminalBody::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #2a5d3e 0%, #1f6a3e 50%, #1a4d2e 100%);
+}
+
+.terminalBody {
+  scrollbar-width: thin;
+  scrollbar-color: #1a4d2e #0d0d0d;
+}
+
+@keyframes line-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.historyLine {
+  margin-bottom: 0.5rem;
+  /* Each new line eases in once on mount; already-rendered history stays put. */
+  animation: line-in 240ms ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .historyLine {
+    animation: none;
+  }
+}
+
+.outputLine {
+  white-space: pre-wrap;
+  color: #86efac;
+}
+
+.terminalStderr {
+  white-space: pre-wrap;
+  color: #ef4444;
+}
+
+.promptUser { color: #3b82f6; }
+.promptSeparator,
+.promptSymbol { color: #e5e7eb; }
+.promptDirectory { color: #a78bfa; }
+.commandText { color: #4ade80; }
+
+.inputRow {
+  display: flex;
+  align-items: center;
+}
+
+.inputWrapper {
+  position: relative;
+  margin-left: 0.4rem;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.inputValue {
+  white-space: pre;
+  color: #4ade80;
+  min-height: 1.25em;
+  line-height: 1.25;
+}
+
+.cursorBlock {
+  display: inline-block;
+  width: 0.6em;
+  min-width: 8px;
+  height: 1.1em;
+  background: #12e860;
+  vertical-align: middle;
+  margin-left: 1px;
+  animation: blink-cursor 1s step-end infinite;
+}
+
+/* Frozen still during the `clear` disintegration (Phase 1). */
+.cursorFrozen {
+  animation: none;
+  opacity: 1;
+}
+
+.realInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: transparent;
+  caret-color: transparent;
+  outline: none;
+  font: inherit;
+}
+
+.tabSuggestions {
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  color: #e5e7eb;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid #22c55e;
+  border-radius: 0.25rem;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 768px) {
+  .terminalHeader {
+    flex-wrap: wrap;
+  }
+
+  .terminalNav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    gap: 0.3rem;
+    margin-top: 0.4rem;
+  }
+
+  .navButton {
+    padding: 0.3rem 0.2rem;
+    font-size: 0.68rem;
+    text-align: center;
+  }
+
+  .terminalBody {
+    padding: 0.75rem;
+  }
+}

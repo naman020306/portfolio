@@ -1,0 +1,287 @@
+.wrapper {
+  margin: 0.5rem 0;
+  font-family: inherit;
+  container-type: inline-size;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #4ade80;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(34, 197, 94, 0.35);
+  padding-bottom: 0.4rem;
+}
+
+.headerCount {
+  font-weight: 400;
+  color: #9ca3af;
+  font-size: 0.8rem;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.tab {
+  font-family: inherit;
+  font-size: 0.72rem;
+  color: #9ca3af;
+  background: transparent;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-radius: 9999px;
+  padding: 0.18rem 0.7rem;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.tab:hover {
+  color: #86efac;
+  border-color: rgba(34, 197, 94, 0.6);
+}
+
+.tabActive {
+  color: #05100a;
+  background: #22c55e;
+  border-color: #22c55e;
+  font-weight: 700;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+/* Two projects side by side once the pane is wide enough; one column on mobile. */
+@container (min-width: 520px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* A single card (e.g. the `projects <name>` detail view) spans the full width. */
+.gridSingle {
+  grid-template-columns: 1fr;
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  border-radius: 0.6rem;
+  background: rgba(10, 20, 14, 0.5);
+  padding: 0.75rem;
+  transition: border-color 0.15s ease;
+  /* Cards cascade in one-by-one (delay set inline per index). */
+  animation: card-enter 320ms ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}
+
+.card:hover {
+  border-color: rgba(34, 197, 94, 0.75);
+}
+
+/* Shared preview frame. */
+.preview,
+.previewPortrait {
+  position: relative;
+  border-radius: 0.45rem;
+  overflow: hidden;
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  background: #05100a;
+  display: block;
+}
+
+/* Landscape site / repo-card previews fill the full card width. */
+.preview {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+}
+
+/* Portrait phone screenshots — a tall, phone-shaped frame centred in the card,
+   sized by height so it never balloons. The whole screen shows (gallery uses
+   objectFit: contain) so it reads like a real phone screen, not a cropped top. */
+.previewPortrait {
+  height: 340px;
+  max-width: 100%;
+  aspect-ratio: 1 / 2;
+  margin: 0 auto;
+  background:
+    radial-gradient(120% 100% at 50% 0%, rgba(34, 197, 94, 0.1), transparent 60%),
+    #05100a;
+}
+
+.previewFallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  text-align: center;
+  color: #4ade80;
+  font-weight: 700;
+  font-size: 1rem;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(34, 197, 94, 0.06) 0,
+      rgba(34, 197, 94, 0.06) 10px,
+      transparent 10px,
+      transparent 20px
+    );
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f4f4f5;
+  line-height: 1.2;
+}
+
+.description {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #d1d5db;
+  /* Keep cards compact and even in the 2-up grid. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pillRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.pill {
+  font-size: 0.65rem;
+  color: #86efac;
+  border: 1px solid rgba(34, 197, 94, 0.5);
+  border-radius: 9999px;
+  padding: 0.1rem 0.5rem;
+}
+
+.meta {
+  font-size: 0.7rem;
+  color: #6b7280;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+.btn {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.5);
+  border-radius: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.btn:hover {
+  background: rgba(34, 197, 94, 0.15);
+  color: #86efac;
+}
+
+.iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem 0.5rem;
+}
+
+.btnPrimary {
+  background: #22c55e;
+  color: #05100a;
+  border-color: #22c55e;
+}
+
+.btnPrimary:hover {
+  background: #4ade80;
+  color: #05100a;
+}
+
+.emptyState {
+  color: #9ca3af;
+  font-size: 0.85rem;
+}
+
+.paginationRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.pageButton {
+  color: #10b981;
+  background: transparent;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  border-radius: 0.3rem;
+  padding: 0.25rem 0.6rem;
+  cursor: pointer;
+}
+
+.pageButton:hover:not(:disabled) {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+}
+
+.pageButton:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.hint {
+  font-size: 0.72rem;
+  color: #6b7280;
+  margin-top: 0.6rem;
+}

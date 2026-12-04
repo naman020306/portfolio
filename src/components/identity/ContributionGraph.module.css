@@ -1,0 +1,102 @@
+.container {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(34, 197, 94, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.scroll {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+/* thin, unobtrusive scrollbar */
+.scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.scroll::-webkit-scrollbar-thumb {
+  background: rgba(34, 197, 94, 0.35);
+  border-radius: 9999px;
+}
+
+.chart {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.months {
+  display: flex;
+  gap: 1px;
+  font-size: 0.5rem;
+  color: #9ca3af;
+  line-height: 1;
+}
+
+.monthLabel {
+  flex: 0 0 6px;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.grid {
+  display: flex;
+  gap: 1px;
+}
+
+@keyframes week-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.week {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  /* Columns fill in left-to-right on mount (delay set inline per week). */
+  animation: week-in 260ms ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .week {
+    animation: none;
+  }
+}
+
+.cell {
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.6rem;
+  color: #9ca3af;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.legendCell {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}

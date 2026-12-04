@@ -1,0 +1,29 @@
+@keyframes matrix-fall {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.matrixContainer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.05;
+  z-index: -1;
+}
+
+.matrixColumn {
+  position: absolute;
+  top: 0;
+  color: #4ade80;
+  font-size: 0.7rem;
+  line-height: 1.1;
+  white-space: pre;
+  animation-name: matrix-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
