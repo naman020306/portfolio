@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#0f2a1a"/>
+      <stop offset="100%" stop-color="#05100a"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="320" fill="url(#bg)"/>
+  <text x="160" y="178" text-anchor="middle" dominant-baseline="middle"
+        font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace"
+        font-size="120" font-weight="700" fill="#4ade80" letter-spacing="4">NS</text>
+  <text x="160" y="262" text-anchor="middle"
+        font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace"
+        font-size="26" fill="#22c55e" opacity="0.7">&gt;_</text>
+</svg>

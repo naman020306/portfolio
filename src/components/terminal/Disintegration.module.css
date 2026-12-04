@@ -1,0 +1,130 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/* Phase 2 — a green energy pulse sweeping across the interface. */
+.pulse {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(0, 255, 136, 0.08) 40%,
+    rgba(0, 255, 136, 0.28) 50%,
+    rgba(0, 255, 136, 0.08) 60%,
+    transparent 100%
+  );
+  animation: pulse-sweep 440ms ease-out 220ms 1 both;
+}
+
+@keyframes pulse-sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-45%);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(45%);
+  }
+}
+
+/* Flickering scanlines through phases 2-4. */
+.scanlines {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background: repeating-linear-gradient(0deg, rgba(0, 255, 136, 0.06) 0 1px, transparent 1px 3px);
+  animation: scan-flicker 3400ms steps(2, end) 180ms both;
+}
+
+@keyframes scan-flicker {
+  0% { opacity: 0; }
+  8% { opacity: 0.6; }
+  11% { opacity: 0.15; }
+  20% { opacity: 0.5; }
+  45% { opacity: 0.3; }
+  75% { opacity: 0.12; }
+  100% { opacity: 0; }
+}
+
+/* Brief CRT white blips. */
+.crt {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: #ffffff;
+  animation: crt-blip 3600ms ease-out both;
+}
+
+@keyframes crt-blip {
+  0%, 100% { opacity: 0; }
+  7% { opacity: 0.07; }
+  8% { opacity: 0; }
+  41% { opacity: 0; }
+  43% { opacity: 0.045; }
+  44% { opacity: 0; }
+}
+
+/* Soft vignette closing in during the collapse. */
+.vignette {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(ellipse at center, transparent 38%, rgba(0, 0, 0, 0.88) 100%);
+  animation: vignette-in 3200ms ease-in 450ms both;
+}
+
+@keyframes vignette-in {
+  0% { opacity: 0; }
+  65% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+/* ---- Classes toggled imperatively on the sampled content element ---- */
+
+/* Phase 2: brighter neon glow + borders + a touch of chromatic aberration. */
+.energize {
+  filter: brightness(1.5) contrast(1.14) drop-shadow(1px 0 rgba(255, 0, 80, 0.5))
+    drop-shadow(-1px 0 rgba(0, 200, 255, 0.5)) drop-shadow(0 0 4px rgba(0, 255, 136, 0.6));
+}
+
+/* Phases 2-3: 1-2px screen shake. */
+.shake {
+  animation: dis-shake 520ms ease-in-out 1;
+}
+
+@keyframes dis-shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-1.5px, 1px); }
+  40% { transform: translate(1.5px, -1px); }
+  60% { transform: translate(-1px, 1.5px); }
+  80% { transform: translate(1px, -1.5px); }
+}
+
+/* Phase 3->4: content fades out (slightly blurred/brightened) as dust takes over. */
+.dissolve {
+  opacity: 0;
+  filter: blur(2px) brightness(1.4);
+  transition: opacity 300ms ease-in, filter 300ms ease-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay {
+    display: none;
+  }
+}

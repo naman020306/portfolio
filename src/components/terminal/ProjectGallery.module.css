@@ -1,0 +1,36 @@
+.gallery {
+  position: absolute;
+  inset: 0;
+}
+
+@keyframes gallery-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.base,
+.top {
+  object-fit: cover;
+  object-position: top center;
+}
+
+.base {
+  z-index: 1;
+}
+
+.top {
+  z-index: 2;
+  animation-name: gallery-fade-in;
+  animation-timing-function: ease;
+  animation-fill-mode: both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top {
+    animation: none;
+  }
+}
