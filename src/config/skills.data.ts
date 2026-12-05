@@ -2,7 +2,7 @@
  * Hand-curated, categorized skills shown by the `skills` command, each paired
  * with its brand logo (via simple-icons). Edit directly — add a skill by giving
  * a name and, when simple-icons has the brand, its `si…` icon; omit `icon` to
- * fall back to a generic glyph. Derived from Naman's resume.
+ * fall back to a generic glyph. Derived from Naman's resume and projects (incl. Hazri).
  *
  * (The GitHub-derived language list still powers `stats`; this is the curated
  * display so categories and logos stay clean instead of raw repo languages.)
@@ -15,6 +15,11 @@ import {
   siSupabase,
   siGit,
   siGithub,
+  siTypescript,
+  siNodedotjs,
+  siSqlite,
+  siVite,
+  siReactrouter,
   type SimpleIcon,
 } from "simple-icons";
 
@@ -48,6 +53,12 @@ export const SKILL_ALIASES: Record<string, string[]> = {
   React: ["React", "JavaScript", "TypeScript"],
   "Tailwind CSS": ["Tailwind CSS", "CSS"],
   MySQL: ["MySQL"],
+  TypeScript: ["TypeScript"],
+  "Node.js": ["Node.js"],
+  SQLite: ["SQLite"],
+  Vite: ["Vite"],
+  Recharts: ["Recharts"],
+  "Tesseract.js (OCR)": ["Tesseract.js"],
 };
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
@@ -57,6 +68,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: "Java" },
       { name: "Python", icon: siPython },
       { name: "JavaScript", icon: siJavascript },
+      { name: "TypeScript", icon: siTypescript },
     ],
   },
   {
@@ -66,14 +78,20 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: "CSS" },
       { name: "Tailwind CSS", icon: siTailwindcss },
       { name: "React", icon: siReact },
+      { name: "React Router", icon: siReactrouter },
+      { name: "Vite", icon: siVite },
+      { name: "Recharts" },
     ],
   },
   {
     title: "Backend & Databases",
     skills: [
+      { name: "Node.js", icon: siNodedotjs },
       { name: "Python", icon: siPython },
+      { name: "REST APIs" },
       { name: "Supabase", icon: siSupabase },
       { name: "MySQL" },
+      { name: "SQLite", icon: siSqlite },
     ],
   },
   {
@@ -87,6 +105,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: "Git", icon: siGit },
       { name: "GitHub", icon: siGithub },
       { name: "Eclipse" },
+      { name: "Tesseract.js (OCR)" },
     ],
   },
   {

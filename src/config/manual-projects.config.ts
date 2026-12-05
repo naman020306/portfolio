@@ -14,6 +14,25 @@ import type { FeaturedProject } from "@/types/portfolio";
 
 export const MANUAL_PROJECTS: FeaturedProject[] = [
   {
+    // Public repo, but not `pf`-tagged yet. Once it is, the GitHub version
+    // takes over (and still uses public/thumbnails/Hazri.png as its preview).
+    name: "Hazri",
+    fullName: "naman020306/Hazri",
+    description:
+      "Smart attendance platform for colleges: hour-wise attendance, a 75% planner showing how many classes you can skip or must attend, internal marks with an SGPA predictor, proxy-proof QR attendance (rotating QR, geofence and device binding), faculty analytics, and timetable import from a photo via OCR. Separate student, faculty, and admin sign-in.",
+    primaryLanguage: "TypeScript",
+    languages: { React: 8, TypeScript: 7, "Node.js": 6, SQLite: 5, "Tailwind CSS": 4, Vite: 3, Recharts: 2, "Tesseract.js": 1 },
+    readme: null,
+    stars: 0,
+    lastUpdated: "2026-12-05",
+    period: "Dec 2026",
+    repoUrl: "https://github.com/naman020306/Hazri",
+    homepage: "https://hazri-student.vercel.app",
+    screenshot: "/thumbnails/Hazri.png",
+    topics: [],
+    platform: "web",
+  },
+  {
     name: "SplitEase",
     fullName: "manual/SplitEase",
     description:
