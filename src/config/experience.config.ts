@@ -15,7 +15,7 @@ export const EXPERIENCE: Experience[] = [
     role: "B.Tech, Computer Science & Engineering",
     org: "SRM University, Uttar Pradesh",
     period: "Jun 2024 – May 2028",
-    points: ["CGPA: 8.0"],
+    points: ["CGPA: 8.31"],
   },
   {
     role: "Senior Secondary (CBSE)",
