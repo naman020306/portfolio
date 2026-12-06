@@ -71,7 +71,7 @@ Everything else — languages, stats, and `pf`-tagged projects — is derived.
 
 ## Interface / commands (v1 scope)
 
-Full terminal only. No separate scrollable "pages." Command set:
+Terminal command set:
 
 - `help` — list available commands
 - `about` — bio/background (B.Tech CSE student at SRM University, web
@@ -84,9 +84,10 @@ Full terminal only. No separate scrollable "pages." Command set:
   contact form**, just displays info in-terminal
 - `resume` — serves/links the static PDF from `/public`
 - `clear` — clears the terminal
-- Clicking the terminal's red window dot plays a close animation and swaps to a
-  scrollable landing page (`src/components/landing/`, modelled on
-  honoursbhaduria/port_home); its `>_ terminal` button reopens the terminal.
+- Visitors land on a futuristic "tech HUD" page
+  (`src/components/landing/FuturisticLanding.tsx`, Naman's choice 2026-12-06),
+  built from the same config/data; its `>_ terminal` button opens the terminal,
+  and the terminal's red window dot goes back to it.
 - Command history navigable via up/down arrow keys
 - A short fake "boot sequence" animation on first load before the prompt
   becomes interactive

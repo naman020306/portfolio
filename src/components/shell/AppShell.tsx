@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Terminal } from "@/components/terminal/Terminal";
 import { IdentityPane } from "@/components/identity/IdentityPane";
-import { LandingPage } from "@/components/landing/LandingPage";
+import { FuturisticLanding } from "@/components/landing/FuturisticLanding";
 import styles from "./AppShell.module.css";
 
 type View = "terminal" | "closing" | "home" | "opening";
@@ -14,10 +14,10 @@ function prefersReducedMotion(): boolean {
 
 export function AppShell() {
   const [hasInteracted, setHasInteracted] = useState(false);
-  const [view, setView] = useState<View>("terminal");
+  const [view, setView] = useState<View>("home");
 
   if (view === "home") {
-    return <LandingPage onOpenTerminal={() => setView(prefersReducedMotion() ? "terminal" : "opening")} />;
+    return <FuturisticLanding onOpenTerminal={() => setView(prefersReducedMotion() ? "terminal" : "opening")} />;
   }
 
   const animClass = view === "closing" ? styles.closing : view === "opening" ? styles.opening : "";

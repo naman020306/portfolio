@@ -8,7 +8,7 @@ import styles from "./SkillsGrid.module.css";
 
 // Use the brand color, unless it's too dark to read on the near-black tile
 // (Next.js, Vercel, GitHub, Django…), in which case fall back to light ink.
-function iconColor(hex: string): string {
+export function iconColor(hex: string): string {
   const r = parseInt(hex.slice(0, 2), 16);
   const g = parseInt(hex.slice(2, 4), 16);
   const b = parseInt(hex.slice(4, 6), 16);
