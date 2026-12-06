@@ -13,6 +13,5 @@ export const CONTACT_LINKS: ContactLink[] = [
   { label: "GitHub", href: "https://github.com/naman020306", icon: "github", primary: true },
   { label: "LeetCode", href: "https://leetcode.com/u/n236/", icon: "leetcode", primary: true },
   { label: "Codolio", href: "https://codolio.com/profile/N236", icon: "codolio", primary: true },
-  // LinkedIn: add your profile URL here, e.g.
-  // { label: "LinkedIn", href: "https://www.linkedin.com/in/<your-handle>", icon: "linkedin", primary: true },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/naman-aba82b345", icon: "linkedin", primary: true },
 ];

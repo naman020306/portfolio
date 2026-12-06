@@ -112,7 +112,6 @@ to add later:
 
 ## Still to be provided by Naman
 
-- LinkedIn profile URL (resume shows only the display name)
 - Public repos / live links / screenshots for SplitEase, ParkEzy, FacuTrack
   (none of these is a public repo on his GitHub as of 2026-12-05)
 
