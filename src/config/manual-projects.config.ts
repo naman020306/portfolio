@@ -46,7 +46,7 @@ export const MANUAL_PROJECTS: FeaturedProject[] = [
     lastUpdated: "2026-12-07",
     period: "Dec 2026",
     repoUrl: "https://github.com/naman020306/Arize-",
-    homepage: null,
+    homepage: "https://arize-tawny.vercel.app",
     screenshot: "/thumbnails/Arize.jpg",
     topics: [],
     platform: "web",
