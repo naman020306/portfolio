@@ -20,6 +20,12 @@ import {
   siSqlite,
   siVite,
   siReactrouter,
+  siDjango,
+  siFastapi,
+  siPostgresql,
+  siMediapipe,
+  siGooglegemini,
+  siFramer,
   type SimpleIcon,
 } from "simple-icons";
 
@@ -81,6 +87,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: "React Router", icon: siReactrouter },
       { name: "Vite", icon: siVite },
       { name: "Recharts" },
+      { name: "Framer Motion", icon: siFramer },
     ],
   },
   {
@@ -89,9 +96,20 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: "Node.js", icon: siNodedotjs },
       { name: "Python", icon: siPython },
       { name: "REST APIs" },
+      { name: "Django", icon: siDjango },
+      { name: "FastAPI", icon: siFastapi },
       { name: "Supabase", icon: siSupabase },
       { name: "MySQL" },
       { name: "SQLite", icon: siSqlite },
+      { name: "PostgreSQL", icon: siPostgresql },
+    ],
+  },
+  {
+    title: "AI / ML",
+    skills: [
+      { name: "MediaPipe", icon: siMediapipe },
+      { name: "Gemini API", icon: siGooglegemini },
+      { name: "Groq (Llama)" },
     ],
   },
   {

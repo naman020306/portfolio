@@ -33,6 +33,25 @@ export const MANUAL_PROJECTS: FeaturedProject[] = [
     platform: "web",
   },
   {
+    // shortcut: repo is "Arize-" but shown as "Arize"; if it gets the `pf` tag, rename the repo
+    // to "Arize" (or set name to "Arize-") so the GitHub version replaces this one.
+    name: "Arize",
+    fullName: "naman020306/Arize-",
+    description:
+      "Free AI fitness coach: counts reps and checks posture through the webcam with in-browser pose detection (MediaPipe), an AI trainer chat (Groq Llama with Gemini fallback), calorie and macro estimates from a food name or photo, plus a dashboard with streaks, sleep logs and progress photos. Ships as a web app and an Android APK.",
+    primaryLanguage: "JavaScript",
+    languages: { React: 8, Python: 7, Django: 6, FastAPI: 5, MediaPipe: 4, PostgreSQL: 3, Vite: 2, "Framer Motion": 1 },
+    readme: null,
+    stars: 0,
+    lastUpdated: "2026-12-07",
+    period: "Dec 2026",
+    repoUrl: "https://github.com/naman020306/Arize-",
+    homepage: null,
+    screenshot: "/thumbnails/Arize.jpg",
+    topics: [],
+    platform: "web",
+  },
+  {
     name: "SplitEase",
     fullName: "manual/SplitEase",
     description:
